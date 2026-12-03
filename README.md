@@ -1,8 +1,8 @@
 # launchcheck
 
-Automated pre-launch QA for web projects. `launchcheck` runs a suite of checks â€”
-code quality, security, SEO, dependencies, deployment config, and documentation
-â€” and returns a process exit code you can gate a release or CI job on. It works
+Automated pre-launch QA for web projects. `launchcheck` runs a suite of checks
+(code quality, security, SEO, dependencies, deployment config, and documentation)
+and returns a process exit code you can gate a release or CI job on. It works
 in two modes: **static** (against a project directory) and **live** (against a
 running URL).
 
@@ -58,7 +58,7 @@ Live checks cover security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-
 Options, Referrer-Policy, Permissions-Policy, Server/X-Powered-By leakage),
 TLS certificate validity and expiry, SEO (title, meta description, canonical,
 single H1, heading order, Open Graph, Twitter Card, JSON-LD, robots.txt,
-sitemap.xml, favicon), and â€” when enabled â€” email authentication DNS records
+sitemap.xml, favicon), and, when enabled, email authentication DNS records
 (SPF, DKIM, DMARC).
 
 With the optional browser peers installed, live mode additionally runs
@@ -85,7 +85,7 @@ Example (abridged):
     Summary: 17 passed, 2 failed, 1 warned, 3 skipped   exit 1
 
 A malformed `--url` (or a non-http(s) scheme) is a usage error and exits `2`.
-Scanning an `http://` URL skips the TLS checks â€” point `--url` at the https URL.
+Scanning an `http://` URL skips the TLS checks. Point `--url` at the https URL.
 
 ### list
 
@@ -120,14 +120,14 @@ Drop a `.launchcheckrc` JSON file at the project root to tune behavior:
       "ignore": ["vendor/**", "**/*.min.js"]
     }
 
-- `checkers` â€” enable or disable individual checkers by id.
-- `thresholds` â€” numeric knobs by well-known key (`large-file-bytes`,
+- `checkers`: enable or disable individual checkers by id.
+- `thresholds`: numeric knobs by well-known key (`large-file-bytes`,
   `ssl-expiry-warning-days`).
-- `checkerOptions` â€” per-checker options. Note `email-auth` is **disabled by
+- `checkerOptions`: per-checker options. Note `email-auth` is **disabled by
   default**: the SPF, DKIM, and DMARC checks skip until you set
   `email-auth.enabled` to `true` (and list `dkimSelectors` for DKIM).
-- `ignore` â€” glob patterns excluded from scanning.
+- `ignore`: glob patterns excluded from scanning.
 
 ## License
 
-MIT Â© Apetu Ezekiel
+MIT © Apetu Ezekiel
